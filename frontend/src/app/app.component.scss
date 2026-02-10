@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+}
+
+.card-header {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.badge {
+  letter-spacing: 0.05em;
+}
+
+.form-text.text-danger {
+  font-size: 0.75rem;
+}
