@@ -14,6 +14,15 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www
 
+# Copy only composer files first
+COPY composer.json composer.lock* ./
+
+# Install dependencies
+RUN composer install --no-dev --optimize-autoloader
+
+# Copy the rest of the application
+COPY . .
+
 EXPOSE 8000
 
 CMD php artisan serve --host=0.0.0.0 --port=8000
