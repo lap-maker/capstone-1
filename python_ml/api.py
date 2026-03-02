@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from werkzeug.utils import secure_filename
 from flask_cors import CORS
 import os
 import json
@@ -97,6 +98,36 @@ def info():
         'description': 'Machine Learning service for analyzing fish drying status from images'
     }), 200
 
+
+
+# New endpoint: upload and analyze image
+@app.route('/api/upload-analyze', methods=['POST'])
+def upload_and_analyze():
+    """
+    Upload an image file and analyze drying status.
+    Accepts multipart/form-data with 'image' field.
+    """
+    try:
+        if 'image' not in request.files:
+            return jsonify({'success': False, 'error': 'No image file uploaded'}), 400
+        file = request.files['image']
+        if file.filename == '':
+            return jsonify({'success': False, 'error': 'No selected file'}), 400
+        filename = secure_filename(file.filename)
+        temp_dir = '/tmp'
+        Path(temp_dir).mkdir(parents=True, exist_ok=True)
+        temp_path = os.path.join(temp_dir, filename)
+        file.save(temp_path)
+        # Run analysis
+        result = analyzer.analyze_image(temp_path)
+        # Optionally delete temp file
+        try:
+            os.remove(temp_path)
+        except Exception:
+            pass
+        return jsonify(result), 200
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

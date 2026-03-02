@@ -187,15 +187,20 @@
                                 <button type="button" class="remove-btn">Remove</button>
                             </div>
 
-                            <div class="batch-images">
-                                <button type="button" class="capture-btn">Capture Front</button>
-                                <button type="button" class="capture-btn">Capture Back</button>
 
-                                <div class="image-frame">
+                            <div class="batch-images">
+                                <label>
+                                    <button type="button" class="capture-btn" data-type="front">Capture Front</button>
+                                    <input type="file" class="upload-input" data-type="front" style="display:none" accept="image/*" />
+                                </label>
+                                <label>
+                                    <button type="button" class="capture-btn" data-type="back">Capture Back</button>
+                                    <input type="file" class="upload-input" data-type="back" style="display:none" accept="image/*" />
+                                </label>
+                                <div class="image-frame front-frame">
                                     <span>Front Image</span>
                                 </div>
-
-                                <div class="image-frame">
+                                <div class="image-frame back-frame">
                                     <span>Back Image</span>
                                 </div>
                             </div>
@@ -203,15 +208,15 @@
                             <div class="batch-status-title">Status</div>
 
                             <div class="batch-details">
-                                <div><span>Appearance:</span><strong>--</strong></div>
-                                <div><span>Fully Dried:</span><strong>--</strong></div>
-                                <div><span>Color:</span><strong>--</strong></div>
-                                <div><span>Partially Dried:</span><strong>--</strong></div>
-                                <div><span>Texture:</span><strong>--</strong></div>
-                                <div><span>Not Dried:</span><strong>--</strong></div>
+                                <div><span>Appearance:</span><strong class="appearance">--</strong></div>
+                                <div><span>Fully Dried:</span><strong class="fully-dried">--</strong></div>
+                                <div><span>Color:</span><strong class="color">--</strong></div>
+                                <div><span>Partially Dried:</span><strong class="partially-dried">--</strong></div>
+                                <div><span>Texture:</span><strong class="texture">--</strong></div>
+                                <div><span>Not Dried:</span><strong class="not-dried">--</strong></div>
                                 <div class="full-row">
                                     <span>Description:</span>
-                                    <strong>--</strong>
+                                    <strong class="description">--</strong>
                                 </div>
                             </div>
 
