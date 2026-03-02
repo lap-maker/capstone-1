@@ -8,7 +8,7 @@ use Exception;
 
 class ImageAnalysisService
 {
-    protected $mlServiceBaseUrl = 'http://localhost:5000';
+    protected $mlServiceBaseUrl = 'http://ml-service:5000';
     protected $timeout = 30;
 
     /**
