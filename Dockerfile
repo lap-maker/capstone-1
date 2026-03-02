@@ -17,8 +17,8 @@ WORKDIR /var/www
 # Copy only composer files first
 COPY composer.json composer.lock* ./
 
-# Install dependencies
-RUN composer install --no-dev --optimize-autoloader
+# Install dependencies (suppress artisan script which runs before artisan is available)
+RUN composer install --no-dev --optimize-autoloader --no-scripts
 
 # Copy the rest of the application
 COPY . .
