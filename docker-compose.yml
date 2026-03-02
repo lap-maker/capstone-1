@@ -48,6 +48,21 @@ services:
     networks:
       - fish-network
 
+  ml-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.ml
+    container_name: fish-dryer-ml
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./python_ml:/app
+      - ./storage/app/public:/app/images
+    ports:
+      - "5000:5000"
+    networks:
+      - fish-network
+
 networks:
   fish-network:
     driver: bridge
