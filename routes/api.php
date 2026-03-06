@@ -3,6 +3,10 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ImageAnalysisController;
+use App\Http\Controllers\HardwareStatusController;
+// ESP32 hardware status endpoints
+Route::post('/hardware/esp32/status', [HardwareStatusController::class, 'checkIn']);
+Route::get('/hardware/esp32/status', [HardwareStatusController::class, 'getStatus']);
 
 /*
 |--------------------------------------------------------------------------

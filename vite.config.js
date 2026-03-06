@@ -35,6 +35,7 @@ export default defineConfig({
                 'resources/js/user-change-password.js',
                 'resources/js/user-management-edit.js',
                 'resources/js/user-overview.js',
+                'resources/js/user-hardware.js',
             ],
             refresh: true,
         }),

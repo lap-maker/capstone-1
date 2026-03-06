@@ -1,4 +1,5 @@
 @extends('user-view.user-view')
+@vite(['resources/js/user-hardware.js'])
 
 @section('content')
 @vite(['resources/css/user-view/user-hardware.css'])
